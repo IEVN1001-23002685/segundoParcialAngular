@@ -1,0 +1,96 @@
+<div class="max-w-6xl p-6 mx-auto bg-white rounded-lg shadow">
+    <h1 class="mb-6 text-3xl font-bold text-gray-900">Lista Maestros</h1>
+    <form class="max-w-sm mx-auto">
+        <div class="flex gap-4 mb-5">
+            <a type="button"
+                class="inline-flex items-center px-2 py-2 text-sm text-white border border-transparent shadow-xs bg-brand hover:bg-brand-strong focus:ring-4 focus:ring-brand-medium rounded-base focus:outline-none">
+                Registrar
+                <svg class="w-3 h-3 ms-1.5 -me-0.5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24"
+                    height="24" fill="none" viewBox="0 0 24 24">
+                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M19 12H5m14 0-4 4m4-4-4-4" />
+                </svg>
+            </a>
+            <input type="text" [(ngModel)]="listFilter" name="filtroMaestro" placeholder="Buscar por nombre"
+                class="border rounded-lg p-2.5 w-full">
+        </div>
+    </form>
+    <div class="mx-auto mt-8 max-w-7xl">
+        <h2 class="mb-4 text-2xl font-bold text-gray-900">
+            Lista de maestros
+        </h2>
+        <div class="relative overflow-x-auto shadow-md sm:rounded-lg">
+            <table class="w-full text-sm text-left text-gray-500"
+                *ngIf="!cargando && !error && dataSource.maestros.length > 0">
+                <thead class="text-xs text-gray-700 uppercase bg-gray-100">
+                    <tr>
+                        <th scope="col" class="px-6 py-3">
+                            ID Maestro
+                        </th>
+                        <th scope="col" class="px-6 py-3">
+                            Nombre
+                        </th>
+                        <th scope="col" class="px-6 py-3">
+                            Apaterno
+                        </th>
+                        <th scope="col" class="px-6 py-3">
+                            Amaterno
+                        </th>
+                        <th scope="col" class="px-6 py-3">
+                            Correo
+                        </th>
+                        <th scope="col" class="px-6 py-3">
+                            Editar
+                        </th>
+                        <th scope="col" class="px-6 py-3">
+                            Eliminar
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let maestro of dataSource.maestros | maestrosFilter : listFilter; let i = index"
+                        class="bg-white border-b border-gray-200 hover:bg-gray-50">
+                        <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">
+                            {{ maestro.idmaestro }}
+                        </td>
+                        <td class="px-6 py-4">
+                            {{ maestro.nombre | uppercase}}
+                        </td>
+                        <td class="px-6 py-4">
+                            {{ maestro.apaterno }}
+                        </td>
+                        <td class="px-6 py-4">
+                            {{ maestro.amaterno }}
+                        </td>
+                        <td class="px-6 py-4">
+                            {{ maestro.correo }}
+                        </td>
+                        <td class="px-6 py-4">
+                            <button type="button"
+                                class="px-4 py-2 text-sm font-medium text-white bg-green-600 rounded-lg hover:bg-green-700 focus:ring-4 focus:outline-none focus:ring-green-300">
+                                Editar
+                            </button>
+                        </td>
+                        <td class="px-6 py-4">
+                            <button type="button"
+                                class="px-4 py-2 text-sm font-medium text-white bg-red-600 rounded-lg hover:bg-red-700 focus:ring-4 focus:outline-none focus:ring-red-300">
+                                Eliminar
+                            </button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <div *ngIf="cargando" class="p-4 mt-4 text-sm text-gray-800 bg-gray-100 rounded-lg" role="status">
+            Cargando maestros...
+        </div>
+        <div *ngIf="error" class="p-4 mt-4 text-sm text-red-800 bg-red-100 rounded-lg" role="alert">
+            {{ error }}
+        </div>
+        <div *ngIf="!cargando && !error && dataSource.maestros.length === 0"
+            class="p-4 mt-4 text-sm text-gray-800 bg-gray-100 rounded-lg" role="status">
+            <span class="font-medium">Información:</span>
+            No hay maestros registrados.
+        </div>
+    </div>
+</div>
